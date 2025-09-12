@@ -6,3 +6,4 @@ class Usuario:
         
     def to_dict(self):
         return {"id": self.id, "nome": self.nome, "email": self.email}
+        

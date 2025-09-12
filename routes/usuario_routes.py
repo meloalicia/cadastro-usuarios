@@ -21,3 +21,22 @@ def salvar_usuario():
     email = dados.get("email")
     criar_usuario(nome, email)
     return jsonify({"mensagem": "Usuário criado com sucesso!"})
+
+@usuario_routes.route('/usuario/usuario', methods=["PUT"])
+def alterar_usuario():
+    dados = request.get_json()
+    nome = dados.get("nome")
+    id = dados.get("id")
+    email = dados.get("email")
+    usuarios = atualizar_usuario(id, nome, email)
+    return jsonify({"mensagem": "Usuário criado com sucesso!"})
+
+@usuario_routes.route('/usuario/usuario/<int:id>')
+def detalhe_do_usuario(id):
+    usuario = buscar_usuario(id)
+    return jsonify(usuario)
+
+@usuario_routes.route('/usuario/usuario/<int:id>', methods=["DELETE"])
+def remover_usuario(id):
+    usuario = deletar_usuario(id)
+    return jsonify({"mensagem": "Usuário removido com sucesso!"})
